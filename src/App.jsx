@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "./App.css";
-import vidhanaSoudha from "./assets/vidhana-soudha.jpg";
 
 // ---------------- SAMPLE DATA ----------------
 const LOCATIONS = {
@@ -64,121 +63,78 @@ function JurisdictionLanding({ onEnter }) {
   const canEnter = district && taluk && ward.trim() && area.trim();
 
   return (
-    <div className="landing-split">
-      <div className="landing-left">
-        <div className="landing-left-top">
-          <div className="crest-badge">GOK</div>
-          <span>GOVERNMENT OF KARNATAKA</span>
+    <div className="landing">
+      <div className="landing-header">
+        <div className="gok-badge">GOK</div>
+        <div>
+          <h1>KARNATAKA STATE ONE PORTAL</h1>
+          <p>GOVERNMENT OF KARNATAKA | CITIZEN SERVICE DELIVERY</p>
         </div>
-
-        <div className="landing-left-illustration" aria-hidden="true">
-          <div className="landing-left-illustration">
-  <img src={vidhanaSoudha} alt="Vidhana Soudha" style={{ width: "100%", borderRadius: "8px" }} />
-</div>
-            {/* Original illustration inspired by classical Karnataka state
-                architecture (dome, corner towers, colonnade) - not a trace
-                of any specific photograph. */}
-            <rect x="0" y="175" width="400" height="10" fill="#e7d6ae" opacity="0.5" />
-
-            {/* Left tower */}
-            <rect x="30" y="110" width="34" height="65" fill="#f2e2c0" opacity="0.9" />
-            <ellipse cx="47" cy="108" rx="17" ry="10" fill="#e0b465" opacity="0.9" />
-            <rect x="43" y="92" width="8" height="16" fill="#e0b465" opacity="0.9" />
-
-            {/* Right tower */}
-            <rect x="336" y="110" width="34" height="65" fill="#f2e2c0" opacity="0.9" />
-            <ellipse cx="353" cy="108" rx="17" ry="10" fill="#e0b465" opacity="0.9" />
-            <rect x="349" y="92" width="8" height="16" fill="#e0b465" opacity="0.9" />
-
-            {/* Main facade */}
-            <rect x="90" y="120" width="220" height="55" fill="#f2e2c0" opacity="0.9" />
-            {/* colonnade */}
-            {Array.from({ length: 14 }).map((_, i) => (
-              <rect key={i} x={98 + i * 15} y="130" width="5" height="40" fill="#cba55f" opacity="0.7" />
-            ))}
-
-            {/* Central dome block */}
-            <rect x="165" y="80" width="70" height="45" fill="#f2e2c0" opacity="0.95" />
-            <ellipse cx="200" cy="78" rx="42" ry="24" fill="#e0b465" />
-            <ellipse cx="200" cy="70" rx="26" ry="15" fill="#d9a84a" />
-            <rect x="192" y="42" width="16" height="20" fill="#d9a84a" />
-            <circle cx="200" cy="38" r="6" fill="#c78f2e" />
-        </div>
-
-        <h1>Karnataka Seva</h1>
-        <p className="landing-kn">ಕರ್ನಾಟಕ ಸೇವಾ ಪೋರ್ಟಲ್</p>
-
-        <div className="digital-tag">DIGITAL KARNATAKA INITIATIVE</div>
-        <p className="landing-tagline">
-          Access local GP/Ward grievance monitoring and local household gig services.
-        </p>
+        <button className="lang-btn">ಕನ್ನಡ</button>
       </div>
 
-      <div className="landing-right">
-        <h2>Select Your <span className="highlight">Jurisdiction</span></h2>
-        <p className="landing-kn-sub">ನಿಮ್ಮ ವ್ಯಾಪ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</p>
-        <p className="landing-desc">
-          Choose your Karnataka District, Taluk, and specific Ward or Gram Panchayat. This ensures
-          your complaint reaches the right local team.
-        </p>
+      <div className="landing-body">
+        <div className="landing-tag">DIGITAL KARNATAKA INITIATIVE</div>
+        <h2>ನಾಗರಿಕ ಸೇವಾ ಪೋರ್ಟಲ್</h2>
+        <h3>Karnataka State Local Governance &amp; Citizen Services Portal</h3>
+        <p className="landing-sub">Access local GP/Ward grievance monitoring and local household gig services.</p>
 
-        <div className="field-grid">
-          <div className="field">
-            <label><span className="field-icon">🏛️</span> District (ಜಿಲ್ಲೆ) *</label>
+        <div className="jurisdiction-card">
+          <div className="jurisdiction-card-head">
+            <div className="pin-badge">📍</div>
+            <div>
+              <h4>SELECT YOUR JURISDICTION</h4>
+              <p>
+                Choose your Karnataka District, Taluk, and specific Ward or Gram Panchayat. This assigns
+                your complaints to the correct local engineer squad and matches you with local verified
+                service professionals.
+              </p>
+            </div>
+          </div>
+
+          <div className="jurisdiction-form">
+            <label>DISTRICT (ಜಿಲ್ಲೆ) *</label>
             <select value={district} onChange={(e) => { setDistrict(e.target.value); setTaluk(""); setWard(""); }}>
-              <option value="">-- Select District --</option>
+              <option value="">-- Choose Karnataka District --</option>
               {Object.keys(LOCATIONS).map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
-          </div>
 
-          <div className="field">
-            <label><span className="field-icon">🏢</span> Taluk (ತಾಲೂಕು) *</label>
+            <label>TALUK (ತಾಲೂಕು) *</label>
             <select value={taluk} disabled={!district} onChange={(e) => { setTaluk(e.target.value); setWard(""); }}>
-              <option value="">-- Select Taluk --</option>
+              <option value="">-- Choose Taluk --</option>
               {taluks.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
-          </div>
 
-          <div className="field">
-            <label><span className="field-icon">🏘️</span> Ward / Gram Panchayat (ವಾರ್ಡ್ / ಗ್ರಾ.ಪಂ.) *</label>
+            <label>WARD / GRAM PANCHAYAT (ವಾರ್ಡ್ / ಗ್ರಾ.ಪಂ.) *</label>
             <input
               type="text"
               value={ward}
               disabled={!taluk}
               onChange={(e) => setWard(e.target.value)}
-              placeholder="e.g. Ward 12, or GP - Huns"
+              placeholder="e.g. Ward 12, or GP - Hunsur Town"
             />
-          </div>
 
-          <div className="field">
-            <label><span className="field-icon">📍</span> Local Residential Area (ಪ್ರದೇಶ / ಹಳ್ಳಿ) *</label>
+            <label>LOCAL RESIDENTIAL AREA (ಪ್ರದೇಶ / ಹಳ್ಳಿ) *</label>
             <input
               type="text"
               value={area}
               disabled={!ward}
               onChange={(e) => setArea(e.target.value)}
-              placeholder="e.g. Near bus stand, 3rd C"
+              placeholder="e.g. Near bus stand, 3rd Cross, Main Bazaar Road"
             />
+
+            <button
+              className="enter-btn"
+              disabled={!canEnter}
+              onClick={() => onEnter({ district, taluk, ward, area })}
+            >
+              ENTER CITIZEN SERVICE PORTAL (ಪೋರ್ಟಲ್ ಪ್ರವೇಶಿಸಿ) →
+            </button>
           </div>
         </div>
 
-        <button
-          className="enter-btn"
-          disabled={!canEnter}
-          onClick={() => onEnter({ district, taluk, ward, area })}
-        >
-          Enter Citizen Service Portal (ಪೋರ್ಟಲ್ ಪ್ರವೇಶಿಸಿ) →
-        </button>
-
-        <div className="feature-strip">
-          <div><span className="feature-icon">👥</span><strong>Verified Local Teams</strong><small>Accurate assignment</small></div>
-          <div><span className="feature-icon">⏱️</span><strong>Faster Resolution</strong><small>Track real-time status</small></div>
-          <div><span className="feature-icon">📊</span><strong>Transparent Process</strong><small>Complete visibility</small></div>
-          <div><span className="feature-icon">🔒</span><strong>Secure &amp; Reliable</strong><small>Your data is safe</small></div>
-        </div>
-
         <p className="landing-footnote">
-          All 31 Karnataka districts and their 239 real taluks are included. Ward/Gram Panchayat and
+          All 31 Karnataka districts and their 239 real taluks are included. Ward / Gram Panchayat and
           local area are entered directly by the citizen, since only residents know their own exact
           ward number or village name.
         </p>
